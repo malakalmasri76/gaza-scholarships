@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Level {
+  BACHELOR
+  MASTER
+  PHD
+}
+
+enum FundingType {
+  FULL
+  PARTIAL
+  TUITION_ONLY
+}
+
+model Scholarship {
+  id                 String      @id @default(cuid())
+  slug               String      @unique
+  titleAr            String
+  provider           String
+  country            String
+  description        String
+  eligibility        String[]
+  documents          String[]
+  steps              String[]
+  levels             Level[]
+  fundingType        FundingType
+  deadline           DateTime?   @db.Date
+  openToPalestinians Boolean     @default(false)
+  gazaSpecific       Boolean     @default(false)
+  officialUrl        String
+  published          Boolean     @default(false)
+  lastVerifiedAt     DateTime    @db.Date
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  @@index([published, deadline])
+}
