@@ -16,6 +16,7 @@ function toScholarship(r: Row): Scholarship {
     levels: r.levels,
     fundingType: r.fundingType,
     deadline: r.deadline ? toDateString(r.deadline) : null,
+    opensAt: r.opensAt ? toDateString(r.opensAt) : null,
     openToPalestinians: r.openToPalestinians,
     description: r.description,
     eligibility: r.eligibility,
