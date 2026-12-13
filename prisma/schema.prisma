@@ -116,3 +116,10 @@ model RateLimit {
   @@unique([key])
   @@map("rateLimit")
 }
+model ChatUsage {
+  key   String
+  day   DateTime @db.Date
+  count Int      @default(0)
+
+  @@id([key, day])
+}

@@ -13,6 +13,9 @@ const icons = {
   sliders: "M4 7h16M4 17h16M8 4v6m8 4v6",
   external: "M13 4h7v7m0-7-9 9m7 0v7H4V6h7",
   building: "m3 9 9-5 9 5H3Zm2 2v6m5-6v6m4-6v6m5-6v6M3 20h18",
+  chat: "M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z",
+  send: "M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z",
+  close: "M18 6 6 18M6 6l12 12",
 } as const;
 
 export type IconName = keyof typeof icons;
