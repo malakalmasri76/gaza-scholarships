@@ -3,6 +3,7 @@ const styles = {
   soon: "bg-[#fff1d6] text-[#784708]",
   expired: "bg-[#eeefec] text-[#515b54]",
   palestine: "bg-[#f0ecfb] text-[#574382]",
+  upcoming: "bg-[#e8ecfa] text-[#284984]",
 } as const;
 
 export type BadgeVariant = keyof typeof styles;

@@ -10,6 +10,7 @@ export interface Scholarship {
   levels: Level[];
   fundingType: FundingType;
   deadline: string | null; // "YYYY-MM-DD"، و null تعني تقديم مفتوح
+  opensAt: string | null;
   openToPalestinians: boolean;
   description: string;
   eligibility: string[];

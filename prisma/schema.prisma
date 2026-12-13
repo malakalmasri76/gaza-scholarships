@@ -40,6 +40,9 @@ model Scholarship {
   lastVerifiedAt     DateTime    @db.Date
   createdAt          DateTime    @default(now())
   updatedAt          DateTime    @updatedAt
+  savedBy SavedScholarship[]
+  opensAt       DateTime?      @db.Date
+  notifications Notification[]
 
   @@index([published, deadline])
 }
@@ -54,6 +57,8 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  savedScholarships SavedScholarship[]
+  notifications Notification[]
 
   @@unique([email])
   @@map("user")
@@ -122,4 +127,34 @@ model ChatUsage {
   count Int      @default(0)
 
   @@id([key, day])
+}
+model SavedScholarship {
+  userId        String
+  scholarshipId String
+  createdAt     DateTime    @default(now())
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scholarship   Scholarship @relation(fields: [scholarshipId], references: [id], onDelete: Cascade)
+
+  @@id([userId, scholarshipId])
+  @@index([scholarshipId])
+}
+enum NotificationKind {
+  OPENS_TODAY
+  CLOSES_IN_7
+  CLOSES_TOMORROW
+  CLOSES_TODAY
+}
+
+model Notification {
+  id            String           @id @default(cuid())
+  userId        String
+  scholarshipId String
+  kind          NotificationKind
+  createdAt     DateTime         @default(now())
+  readAt        DateTime?
+  user          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scholarship   Scholarship      @relation(fields: [scholarshipId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, scholarshipId, kind])
+  @@index([userId, readAt])
 }

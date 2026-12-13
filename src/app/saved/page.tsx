@@ -14,7 +14,7 @@ export default async function SavedPage() {
       <PageHeader
         eyebrow="قائمتك الشخصية"
         title="المحفوظات"
-        description="تُحفظ اختياراتك في هذه الجلسة فقط."
+        description="المنح التي حفظتها لتعود إليها لاحقاً."
       />
       <SavedList scholarships={scholarships} today={today} />
     </>

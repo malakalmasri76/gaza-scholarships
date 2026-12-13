@@ -13,7 +13,7 @@ import {
 import type { Scholarship } from "@/types/scholarship";
 
 export function ScholarshipCard({ s, today }: { s: Scholarship; today: string }) {
-  const status = getStatus(s.deadline, today);
+  const status = getStatus(s.deadline, today, s.opensAt);
   const tile = getTile(s.provider);
   const href = `/scholarships/${s.slug}`;
   const facts: [IconName, string][] = [

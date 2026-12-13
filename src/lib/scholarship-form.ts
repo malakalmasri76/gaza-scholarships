@@ -13,6 +13,7 @@ export interface FormValues {
   levels: string[];
   fundingType: string;
   deadline: string;
+  opensAt: string;
   openToPalestinians: boolean;
   officialUrl: string;
   lastVerifiedAt: string;
@@ -36,6 +37,7 @@ export interface ScholarshipInput {
   levels: Level[];
   fundingType: FundingType;
   deadline: Date | null;
+  opensAt: Date | null;
   openToPalestinians: boolean;
   officialUrl: string;
   lastVerifiedAt: Date;
@@ -54,6 +56,7 @@ export const emptyValues = (today: string): FormValues => ({
   levels: [],
   fundingType: "FULL",
   deadline: "",
+  opensAt: "",
   openToPalestinians: false,
   officialUrl: "",
   lastVerifiedAt: today,
@@ -74,6 +77,7 @@ export function toFormValues(r: {
   levels: string[];
   fundingType: string;
   deadline: Date | null;
+  opensAt: Date | null;
   openToPalestinians: boolean;
   officialUrl: string;
   lastVerifiedAt: Date;
@@ -91,6 +95,7 @@ export function toFormValues(r: {
     levels: r.levels,
     fundingType: r.fundingType,
     deadline: r.deadline ? isoDate(r.deadline) : "",
+     opensAt: r.opensAt ? isoDate(r.opensAt) : "",
     openToPalestinians: r.openToPalestinians,
     officialUrl: r.officialUrl,
     lastVerifiedAt: isoDate(r.lastVerifiedAt),
@@ -130,6 +135,7 @@ export function parseScholarshipForm(fd: FormData): {
     levels: fd.getAll("levels").map(String),
     fundingType: str("fundingType"),
     deadline: str("deadline"),
+    opensAt: str("opensAt"),
     openToPalestinians: fd.get("openToPalestinians") === "on",
     officialUrl: str("officialUrl"),
     lastVerifiedAt: str("lastVerifiedAt"),
@@ -166,6 +172,12 @@ export function parseScholarshipForm(fd: FormData): {
     deadline = parseDate(values.deadline);
     if (!deadline) errors.deadline = "تاريخ غير صالح.";
   }
+  let opensAt: Date | null = null;
+  if (values.opensAt) {
+    opensAt = parseDate(values.opensAt);
+    if (!opensAt) errors.opensAt = "تاريخ غير صالح.";
+    else if (deadline && opensAt > deadline) errors.opensAt = "تاريخ الفتح لازم يكون قبل الموعد النهائي.";
+  }
 
   const lastVerifiedAt = parseDate(values.lastVerifiedAt);
   if (!lastVerifiedAt) errors.lastVerifiedAt = "تاريخ غير صالح.";
@@ -194,6 +206,7 @@ export function parseScholarshipForm(fd: FormData): {
       levels,
       fundingType: values.fundingType as FundingType,
       deadline,
+      opensAt,
       openToPalestinians: values.openToPalestinians,
       officialUrl: values.officialUrl,
       lastVerifiedAt,

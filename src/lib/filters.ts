@@ -15,7 +15,7 @@ export interface Filters {
   palestine: boolean;
 }
 
-const STATUSES: DeadlineStatus[] = ["open", "soon", "expired"];
+const STATUSES: DeadlineStatus[] = ["open", "soon", "expired", "upcoming"];
 
 // تقرأ الفلاتر من الرابط وتتجاهل أي قيمة غير صالحة
 export function parseFilters(params: { get(name: string): string | null }): Filters {
@@ -51,7 +51,7 @@ export function filterScholarships(list: Scholarship[], f: Filters, today: strin
     }
     if (f.level && !s.levels.includes(f.level)) return false;
     if (f.country && s.country !== f.country) return false;
-    if (f.status && getStatus(s.deadline, today) !== f.status) return false;
+    if (f.status && getStatus(s.deadline, today, s.opensAt) !== f.status) return false;
     if (f.funding && s.fundingType !== f.funding) return false;
     if (f.palestine && !s.openToPalestinians) return false;
     return true;

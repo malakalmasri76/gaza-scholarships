@@ -7,6 +7,7 @@ import { buttonBase, buttonClass, buttonVariants } from "@/components/ui/Button"
 import { Icon } from "@/components/ui/Icon";
 import { authClient } from "@/lib/auth-client";
 import { useSaved } from "@/lib/saved";
+import { NotificationBell } from "@/components/layout/NotificationBell";
 
 const links = [
   { href: "/", label: "الرئيسية" },
@@ -61,6 +62,7 @@ export function Navbar() {
           {!isPending &&
             (session ? (
               <>
+              <NotificationBell />
                 <span className="hidden max-w-28 truncate text-small font-semibold sm:inline">
                   {session.user.name.split(" ")[0]}
                 </span>

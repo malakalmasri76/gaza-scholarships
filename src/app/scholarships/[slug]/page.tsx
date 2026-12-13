@@ -16,6 +16,21 @@ import {
   getTile,
 } from "@/lib/scholarships";
 import { getToday } from "@/lib/today";
+import type { Metadata } from "next";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const s = await getScholarshipBySlug(slug);
+  if (!s) return { title: "منحة غير موجودة" };
+  return {
+    title: s.titleAr,
+    description: `${s.provider} · ${s.country}. ${s.description}`.slice(0, 160),
+  };
+}
 
 export function generateStaticParams() {
   return getPublishedSlugs();
@@ -46,13 +61,14 @@ async function ScholarshipDetails({ params }: { params: Promise<{ slug: string }
   if (!s) notFound();
 
   const today = await getToday();
-  const status = getStatus(s.deadline, today);
+  const status = getStatus(s.deadline, today, s.opensAt);
   const tile = getTile(s.provider);
 
   const info: [IconName, string, string][] = [
     ["pin", "الدولة", s.country],
     ["cap", "المستوى", s.levels.map((l) => LEVEL_LABELS[l]).join("، ")],
     ["coin", "التمويل", FUNDING_LABELS[s.fundingType]],
+    ...(s.opensAt ? ([["calendar", "فتح التقديم", formatDate(s.opensAt)]] as [IconName, string, string][]) : []),
     ["calendar", "الموعد النهائي", formatDeadline(s.deadline)],
   ];
 

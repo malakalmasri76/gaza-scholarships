@@ -1,30 +1,39 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
 import { ScholarshipCard } from "@/components/scholarships/ScholarshipCard";
 import { buttonClass } from "@/components/ui/Button";
 import { useSaved } from "@/lib/saved";
 import type { Scholarship } from "@/types/scholarship";
 
 export function SavedList({ scholarships, today }: { scholarships: Scholarship[]; today: string }) {
-  const { ids } = useSaved();
-  // نستنى المتصفح عشان ما تظهر "لم تحفظ أي منحة" لحظياً وإنتي عندك محفوظات
-  const mounted = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
+  const { ids, ready, signedIn } = useSaved();
 
-  if (!mounted) return <p className="text-muted">جاري التحميل...</p>;
+  if (!ready) return <p className="text-muted">جاري التحميل...</p>;
 
   const saved = scholarships.filter((s) => ids.includes(s.id));
 
   return (
     <>
+      {!signedIn && (
+        <div className="mb-6 rounded-2xl bg-mist p-4 text-small sm:p-6">
+          <p className="font-semibold text-pine">محفوظاتك الحالية تُفقد عند إغلاق المتصفح.</p>
+          <p className="mt-1 text-muted">أنشئ حساباً أو سجّل دخولك لتحتفظ بها وتصل لها من أي جهاز.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Link href="/register" className={buttonClass("primary")}>
+              إنشاء حساب
+            </Link>
+            <Link href="/login" className={buttonClass("secondary")}>
+              تسجيل الدخول
+            </Link>
+          </div>
+        </div>
+      )}
+
       <div className="mb-4 font-bold" aria-live="polite">
         عدد المنح: {saved.length}
       </div>
+
       {saved.length ? (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {saved.map((s) => (

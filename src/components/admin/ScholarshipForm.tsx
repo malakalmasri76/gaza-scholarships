@@ -108,7 +108,7 @@ export function ScholarshipForm({
           )}
         </fieldset>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Field label="نوع التمويل" error={e.fundingType}>
             <select name="fundingType" defaultValue={v.fundingType} className={inputClass}>
               {Object.entries(FUNDING_LABELS).map(([key, label]) => (
@@ -117,6 +117,9 @@ export function ScholarshipForm({
                 </option>
               ))}
             </select>
+          </Field>
+          <Field label="فتح التقديم" error={e.opensAt} hint="اتركيه فاضي إذا مفتوح أصلاً">
+            <input type="date" name="opensAt" defaultValue={v.opensAt} dir="ltr" className={inputClass} />
           </Field>
           <Field label="الموعد النهائي" error={e.deadline} hint="اتركيه فاضي إذا التقديم مفتوح">
             <input type="date" name="deadline" defaultValue={v.deadline} dir="ltr" className={inputClass} />

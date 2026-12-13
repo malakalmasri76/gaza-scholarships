@@ -31,7 +31,7 @@ export default async function AdminHome() {
         <ul className="grid gap-4">
           {items.map((s) => {
             const deadline = s.deadline ? s.deadline.toISOString().slice(0, 10) : null;
-            const status = getStatus(deadline, today);
+            const status = getStatus(deadline, today, s.opensAt ? s.opensAt.toISOString().slice(0, 10) : null);
             return (
               <li
                 key={s.id}

@@ -12,9 +12,10 @@ export const FUNDING_LABELS: Record<FundingType, string> = {
   TUITION_ONLY: "رسوم دراسية فقط",
 };
 
-export type DeadlineStatus = "open" | "soon" | "expired";
+export type DeadlineStatus = "upcoming" | "open" | "soon" | "expired";
 
 export const STATUS_LABEL: Record<DeadlineStatus, string> = {
+  upcoming: "تفتح قريباً",
   open: "مفتوحة",
   soon: "تنتهي قريباً",
   expired: "منتهية",
@@ -23,11 +24,15 @@ export const STATUS_LABEL: Record<DeadlineStatus, string> = {
 // عدد الأيام قبل الموعد النهائي اللي تظهر فيها "تنتهي قريباً"
 export const SOON_DAYS = 14;
 
-export function getStatus(deadline: Scholarship["deadline"], today: string): DeadlineStatus {
-  if (!deadline) return "open";
-  const days = Math.round((Date.parse(deadline) - Date.parse(today)) / 86_400_000);
-  if (days < 0) return "expired";
-  if (days <= SOON_DAYS) return "soon";
+export function getStatus(
+  deadline: Scholarship["deadline"],
+  today: string,
+  opensAt?: string | null,
+): DeadlineStatus {
+  const days = deadline ? Math.round((Date.parse(deadline) - Date.parse(today)) / 86_400_000) : null;
+  if (days !== null && days < 0) return "expired";
+  if (opensAt && opensAt > today) return "upcoming";
+  if (days !== null && days <= SOON_DAYS) return "soon";
   return "open";
 }
 
