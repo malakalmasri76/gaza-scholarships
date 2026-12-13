@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Brand } from "@/components/layout/Brand";
-import { buttonBase, buttonVariants } from "@/components/ui/Button";
+import { buttonBase, buttonClass, buttonVariants } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { authClient } from "@/lib/auth-client";
 import { useSaved } from "@/lib/saved";
 
 const links = [
@@ -14,10 +15,14 @@ const links = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const { ids } = useSaved();
+  const { data: session, isPending } = authClient.useSession();
+
+  if (pathname.startsWith("/admin")) return null;
+
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const savedActive = pathname.startsWith("/saved");
-  if (pathname.startsWith("/admin")) return null;
 
   return (
     <header className="border-b border-line bg-white">
@@ -43,14 +48,47 @@ export function Navbar() {
           ))}
         </nav>
 
-        <Link
-          href="/saved"
-          aria-current={savedActive ? "page" : undefined}
-          className={`${buttonBase} ${savedActive ? "bg-mist text-pine" : buttonVariants.secondary}`}
-        >
-          <Icon name="bookmark" size={18} /> المحفوظات
-          {ids.length > 0 && <span className="rounded-full bg-mist px-2 text-xs">{ids.length}</span>}
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link
+            href="/saved"
+            aria-current={savedActive ? "page" : undefined}
+            className={`${buttonBase} ${savedActive ? "bg-mist text-pine" : buttonVariants.secondary}`}
+          >
+            <Icon name="bookmark" size={18} /> المحفوظات
+            {ids.length > 0 && <span className="rounded-full bg-mist px-2 text-xs">{ids.length}</span>}
+          </Link>
+
+          {!isPending &&
+            (session ? (
+              <>
+                <span className="hidden max-w-28 truncate text-small font-semibold sm:inline">
+                  {session.user.name.split(" ")[0]}
+                </span>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await authClient.signOut();
+                    router.refresh();
+                  }}
+                  className={buttonClass("secondary")}
+                >
+                  خروج
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="inline-flex min-h-11 items-center px-2 text-small font-semibold text-pine hover:underline"
+                >
+                  دخول
+                </Link>
+                <Link href="/register" className={`${buttonClass("primary")} max-sm:hidden`}>
+                  إنشاء حساب
+                </Link>
+              </>
+            ))}
+        </div>
       </div>
     </header>
   );
