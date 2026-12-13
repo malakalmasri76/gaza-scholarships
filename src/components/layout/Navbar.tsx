@@ -17,6 +17,7 @@ export function Navbar() {
   const { ids } = useSaved();
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const savedActive = pathname.startsWith("/saved");
+  if (pathname.startsWith("/admin")) return null;
 
   return (
     <header className="border-b border-line bg-white">
