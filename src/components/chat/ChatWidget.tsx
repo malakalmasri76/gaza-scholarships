@@ -14,23 +14,46 @@ const SUGGESTIONS = [
   "كيف أكتب رسالة الدافع (Motivation Letter)؟",
 ];
 
-function Markdown({ text, onNavigate }: { text: string; onNavigate: () => void }) {
+function Markdown({
+  text,
+  onNavigate,
+}: {
+  text: string;
+  onNavigate: () => void;
+}) {
   return (
     <ReactMarkdown
       components={{
         a: ({ href, children }) =>
           href?.startsWith("/") ? (
-            <Link href={href} onClick={onNavigate} className="font-semibold underline">
+            <Link
+              href={href}
+              onClick={onNavigate}
+              className="font-semibold underline"
+            >
               {children}
             </Link>
           ) : (
-            <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline"
+            >
               {children}
             </a>
           ),
         p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
-        ul: ({ children }) => <ul className="mb-2 list-disc space-y-1 ps-5 last:mb-0">{children}</ul>,
-        ol: ({ children }) => <ol className="mb-2 list-decimal space-y-1 ps-5 last:mb-0">{children}</ol>,
+        ul: ({ children }) => (
+          <ul className="mb-2 list-disc space-y-1 ps-5 last:mb-0">
+            {children}
+          </ul>
+        ),
+        ol: ({ children }) => (
+          <ol className="mb-2 list-decimal space-y-1 ps-5 last:mb-0">
+            {children}
+          </ol>
+        ),
       }}
     >
       {text}
@@ -86,7 +109,9 @@ export function ChatWidget() {
       });
 
       if (!res.ok || !res.body) {
-        const data = (await res.json().catch(() => null)) as { error?: string } | null;
+        const data = (await res.json().catch(() => null)) as {
+          error?: string;
+        } | null;
         throw new Error(data?.error ?? "تعذّر الاتصال بالمساعد، أعد المحاولة.");
       }
 
@@ -96,7 +121,10 @@ export function ChatWidget() {
         const { done, value } = await reader.read();
         if (done) break;
         acc += decoder.decode(value, { stream: true });
-        setMessages((m) => [...m.slice(0, -1), { role: "assistant", content: acc }]);
+        setMessages((m) => [
+          ...m.slice(0, -1),
+          { role: "assistant", content: acc },
+        ]);
       }
     } catch (e) {
       if (!(e instanceof DOMException && e.name === "AbortError")) {
@@ -105,7 +133,11 @@ export function ChatWidget() {
     } finally {
       setBusy(false);
       if (!acc) {
-        setMessages((m) => (m.at(-1)?.role === "assistant" && !m.at(-1)?.content ? m.slice(0, -1) : m));
+        setMessages((m) =>
+          m.at(-1)?.role === "assistant" && !m.at(-1)?.content
+            ? m.slice(0, -1)
+            : m,
+        );
       }
     }
   }
@@ -124,9 +156,10 @@ export function ChatWidget() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="فتح مساعد مِنحة"
-          className="fixed end-4 bottom-4 z-50 inline-flex min-h-14 cursor-pointer items-center gap-2 rounded-full bg-pine px-5 font-semibold text-white shadow-lg hover:bg-forest"
+          className="fixed inset-e-4 bottom-4 z-50 inline-flex size-14 cursor-pointer items-center justify-center gap-2 rounded-full bg-pine font-semibold text-white shadow-lg hover:bg-forest sm:size-auto sm:min-h-14 sm:px-5"
         >
-          <Icon name="chat" size={22} /> اسأل مِنحة
+          <Icon name="chat" size={22} />
+          <span className="max-sm:sr-only">اسأل مِنحة</span>
         </button>
       )}
 
@@ -134,12 +167,14 @@ export function ChatWidget() {
         <section
           role="dialog"
           aria-label="مساعد مِنحة"
-          className="fixed inset-x-3 bottom-3 z-50 flex h-[min(36rem,calc(100dvh-1.5rem))] flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-2xl sm:inset-x-auto sm:end-4 sm:bottom-4 sm:w-96"
+          className="fixed inset-x-3 bottom-3 z-50 flex h-[min(36rem,calc(100dvh-1.5rem))] flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-2xl sm:inset-x-auto sm:inset-e-4 sm:bottom-4 sm:w-96"
         >
           <header className="flex items-center justify-between gap-2 bg-forest px-4 py-3 text-white">
             <div>
               <p className="font-bold">مساعد مِنحة</p>
-              <p className="text-xs text-[#dae8dd]">اسأل عن المنح وخطوات التقديم</p>
+              <p className="text-xs text-[#dae8dd]">
+                اسأل عن المنح وخطوات التقديم
+              </p>
             </div>
             <div className="flex items-center gap-1">
               {messages.length > 0 && (
@@ -162,11 +197,16 @@ export function ChatWidget() {
             </div>
           </header>
 
-          <div role="log" aria-busy={busy} className="flex flex-1 flex-col gap-3 overflow-y-auto p-4 text-small">
+          <div
+            role="log"
+            aria-busy={busy}
+            className="flex flex-1 flex-col gap-3 overflow-y-auto p-4 text-small"
+          >
             {messages.length === 0 && (
               <div className="flex flex-col gap-3">
                 <p className="text-muted">
-                  أهلاً! أنا هنا لأساعدك تفهم المنح وتجهّز للتقديم. جرّب أحد هالأسئلة أو اكتب سؤالك:
+                  أهلاً! أنا هنا لأساعدك تفهم المنح وتجهّز للتقديم. جرّب أحد
+                  هالأسئلة أو اكتب سؤالك:
                 </p>
                 {SUGGESTIONS.map((q) => (
                   <button
@@ -183,18 +223,34 @@ export function ChatWidget() {
 
             {messages.map((m, i) =>
               m.role === "user" ? (
-                <p key={i} className="max-w-[85%] self-start rounded-2xl bg-pine px-4 py-2 text-white">
+                <p
+                  key={i}
+                  className="max-w-[85%] self-start rounded-2xl bg-pine px-4 py-2 text-white"
+                >
                   {m.content}
                 </p>
               ) : (
-                <div key={i} className="max-w-[92%] self-end rounded-2xl bg-mist px-4 py-2 leading-relaxed">
-                  {m.content ? <Markdown text={m.content} onNavigate={() => setOpen(false)} /> : <span aria-label="جاري الكتابة">...</span>}
+                <div
+                  key={i}
+                  className="max-w-[92%] self-end rounded-2xl bg-mist px-4 py-2 leading-relaxed"
+                >
+                  {m.content ? (
+                    <Markdown
+                      text={m.content}
+                      onNavigate={() => setOpen(false)}
+                    />
+                  ) : (
+                    <span aria-label="جاري الكتابة">...</span>
+                  )}
                 </div>
               ),
             )}
 
             {error && (
-              <p role="alert" className="rounded-xl bg-[#feeee9] p-3 font-semibold text-[#a33532]">
+              <p
+                role="alert"
+                className="rounded-xl bg-[#feeee9] p-3 font-semibold text-[#a33532]"
+              >
                 {error}
               </p>
             )}
@@ -239,7 +295,8 @@ export function ChatWidget() {
             )}
           </form>
           <p className="px-4 pb-3 text-xs text-muted">
-            مساعد آلي وقد يخطئ. تأكد من الموقع الرسمي للمنحة، ولا تكتب بيانات شخصية حساسة.
+            مساعد آلي وقد يخطئ. تأكد من الموقع الرسمي للمنحة، ولا تكتب بيانات
+            شخصية حساسة.
           </p>
         </section>
       )}

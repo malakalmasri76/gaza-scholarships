@@ -30,16 +30,24 @@ export default async function AdminHome() {
       ) : (
         <ul className="grid gap-4">
           {items.map((s) => {
-            const deadline = s.deadline ? s.deadline.toISOString().slice(0, 10) : null;
-            const status = getStatus(deadline, today, s.opensAt ? s.opensAt.toISOString().slice(0, 10) : null);
+            const deadline = s.deadline
+              ? s.deadline.toISOString().slice(0, 10)
+              : null;
+            const status = getStatus(
+              deadline,
+              today,
+              s.opensAt ? s.opensAt.toISOString().slice(0, 10) : null,
+            );
             return (
               <li
                 key={s.id}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-white p-4 sm:p-6"
+                className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6"
               >
                 <div className="min-w-0 flex-1">
                   <div className="mb-2 flex flex-wrap gap-2">
-                    <Badge variant={s.published ? "open" : "expired"}>{s.published ? "منشورة" : "مسودة"}</Badge>
+                    <Badge variant={s.published ? "open" : "expired"}>
+                      {s.published ? "منشورة" : "مسودة"}
+                    </Badge>
                     <Badge variant={status}>{STATUS_LABEL[status]}</Badge>
                   </div>
                   <h2 className="text-lg font-bold">{s.titleAr}</h2>
@@ -50,11 +58,17 @@ export default async function AdminHome() {
 
                 <div className="flex flex-wrap gap-2">
                   {s.published && (
-                    <Link href={`/scholarships/${s.slug}`} className={buttonClass("secondary")}>
+                    <Link
+                      href={`/scholarships/${s.slug}`}
+                      className={buttonClass("secondary")}
+                    >
                       عرض
                     </Link>
                   )}
-                  <Link href={`/admin/scholarships/${s.id}/edit`} className={buttonClass("secondary")}>
+                  <Link
+                    href={`/admin/scholarships/${s.id}/edit`}
+                    className={buttonClass("secondary")}
+                  >
                     تعديل
                   </Link>
                   <form action={setPublished.bind(null, s.id, !s.published)}>
@@ -62,7 +76,10 @@ export default async function AdminHome() {
                       {s.published ? "إخفاء" : "نشر"}
                     </button>
                   </form>
-                  <DeleteButton action={deleteScholarship.bind(null, s.id)} title={s.titleAr} />
+                  <DeleteButton
+                    action={deleteScholarship.bind(null, s.id)}
+                    title={s.titleAr}
+                  />
                 </div>
               </li>
             );

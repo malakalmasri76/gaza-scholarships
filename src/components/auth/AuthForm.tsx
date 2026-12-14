@@ -116,7 +116,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         </form>
 
         <p className="mt-6 text-center text-small text-muted">
-          {isRegister ? "عندك حساب؟" : "ما عندك حساب؟"}{" "}
+          {isRegister ? "هل لديك حساب؟" : "لا تملك حساباً؟"}{" "}
           <Link href={isRegister ? "/login" : "/register"} className="font-semibold text-pine hover:underline">
             {isRegister ? "سجّل دخولك" : "أنشئ حساباً"}
           </Link>

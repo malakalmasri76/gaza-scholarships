@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { Brand } from "@/components/layout/Brand";
-import { buttonBase, buttonClass, buttonVariants } from "@/components/ui/Button";
+import { UserMenu } from "@/components/layout/UserMenu";
+import { buttonBase, buttonVariants } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { authClient } from "@/lib/auth-client";
 import { useSaved } from "@/lib/saved";
-import { NotificationBell } from "@/components/layout/NotificationBell";
 
 const links = [
   { href: "/", label: "الرئيسية" },
@@ -16,7 +16,6 @@ const links = [
 
 export function Navbar() {
   const pathname = usePathname();
-  const router = useRouter();
   const { ids } = useSaved();
   const { data: session, isPending } = authClient.useSession();
 
@@ -50,46 +49,34 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {/* المسجّل على الموبايل: المحفوظات جوا قائمة المستخدم. الزائر: أيقونة فقط */}
           <Link
             href="/saved"
             aria-current={savedActive ? "page" : undefined}
-            className={`${buttonBase} ${savedActive ? "bg-mist text-pine" : buttonVariants.secondary}`}
+            aria-label="المحفوظات"
+            className={`${buttonBase} ${savedActive ? "bg-mist text-pine" : buttonVariants.secondary} max-sm:size-11 max-sm:px-0 ${
+              session ? "max-sm:hidden" : ""
+            }`}
           >
-            <Icon name="bookmark" size={18} /> المحفوظات
+            <Icon name="bookmark" size={18} />
+            <span className="max-sm:sr-only">المحفوظات</span>
             {ids.length > 0 && <span className="rounded-full bg-mist px-2 text-xs">{ids.length}</span>}
           </Link>
 
-          {!isPending &&
-            (session ? (
-              <>
-              <NotificationBell />
-                <span className="hidden max-w-28 truncate text-small font-semibold sm:inline">
-                  {session.user.name.split(" ")[0]}
-                </span>
-                <button
-                  type="button"
-                  onClick={async () => {
-                    await authClient.signOut();
-                    router.refresh();
-                  }}
-                  className={buttonClass("secondary")}
-                >
-                  خروج
-                </button>
-              </>
-            ) : (
-              <>
-                <Link
-                  href="/login"
-                  className="inline-flex min-h-11 items-center px-2 text-small font-semibold text-pine hover:underline"
-                >
-                  دخول
-                </Link>
-                <Link href="/register" className={`${buttonClass("primary")} max-sm:hidden`}>
-                  إنشاء حساب
-                </Link>
-              </>
-            ))}
+          {isPending ? (
+            <span aria-hidden="true" className="h-11 w-24 rounded-xl bg-mist" />
+          ) : session ? (
+            <UserMenu name={session.user.name} email={session.user.email} />
+          ) : (
+            <Link
+              href="/register"
+              aria-label="حسابي: إنشاء حساب أو تسجيل الدخول"
+              title="إنشاء حساب أو تسجيل الدخول"
+              className="grid size-11 place-items-center rounded-xl border border-line bg-white text-pine hover:bg-mist"
+            >
+              <Icon name="user" size={20} />
+            </Link>
+          )}
         </div>
       </div>
     </header>

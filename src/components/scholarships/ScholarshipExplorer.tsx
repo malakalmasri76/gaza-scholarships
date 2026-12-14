@@ -7,7 +7,12 @@ import { Button } from "@/components/ui/Button";
 import { SearchField } from "@/components/ui/SearchField";
 import { Select } from "@/components/ui/Select";
 import { filterScholarships, parseFilters } from "@/lib/filters";
-import { FUNDING_LABELS, LEVEL_LABELS, STATUS_LABEL, getStatus } from "@/lib/scholarships";
+import {
+  FUNDING_LABELS,
+  LEVEL_LABELS,
+  STATUS_LABEL,
+  getStatus,
+} from "@/lib/scholarships";
 import type { Scholarship } from "@/types/scholarship";
 
 const toOptions = (labels: Record<string, string>) =>
@@ -77,38 +82,70 @@ export function ScholarshipExplorer({
   );
 
   const hasFilters = Boolean(
-    filters.q || filters.level || filters.country || filters.status || filters.funding || filters.palestine,
+    filters.q ||
+    filters.level ||
+    filters.country ||
+    filters.status ||
+    filters.funding ||
+    filters.palestine,
   );
 
   return (
     <>
-      <section aria-label="تصفية المنح" className="mb-8 grid gap-4 rounded-2xl border border-line bg-white p-4 sm:p-6">
+      <section
+        aria-label="تصفية المنح"
+        className="mb-8 grid grid-cols-1 gap-4 rounded-2xl border border-line bg-white p-4 sm:p-6"
+      >
         <form
-          className="flex flex-wrap gap-2"
+          className="flex min-w-0 flex-col gap-2 sm:flex-row"
           onSubmit={(e) => {
             e.preventDefault();
             update({ q: text.trim() });
           }}
         >
-          <div className="flex min-w-[min(100%,12rem)] flex-1 rounded-xl border border-line">
-            <SearchField value={text} onChange={(e) => setText(e.target.value)} />
+          <div className="flex min-w-0 flex-1 rounded-xl border border-line">
+            <SearchField
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+            />
           </div>
           <Button type="submit">بحث</Button>
         </form>
 
-        <div className="grid gap-4 sm:grid-cols-3">
-          <Select label="الدولة" value={filters.country} options={countryOptions} onChange={(v) => update({ country: v })} />
-          <Select label="المستوى الدراسي" value={filters.level} options={levelOptions} onChange={(v) => update({ level: v })} />
-          <Select label="حالة التقديم" value={filters.status} options={statusOptions} onChange={(v) => update({ status: v })} />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <Select
+            label="الدولة"
+            value={filters.country}
+            options={countryOptions}
+            onChange={(v) => update({ country: v })}
+          />
+          <Select
+            label="المستوى الدراسي"
+            value={filters.level}
+            options={levelOptions}
+            onChange={(v) => update({ level: v })}
+          />
+          <Select
+            label="حالة التقديم"
+            value={filters.status}
+            options={statusOptions}
+            onChange={(v) => update({ status: v })}
+          />
         </div>
 
         {hasFilters && (
           <div className="flex flex-wrap items-center gap-2">
             {filters.funding && (
-              <Pill label={FUNDING_LABELS[filters.funding]} onRemove={() => update({ funding: "" })} />
+              <Pill
+                label={FUNDING_LABELS[filters.funding]}
+                onRemove={() => update({ funding: "" })}
+              />
             )}
             {filters.palestine && (
-              <Pill label="متاحة للفلسطينيين" onRemove={() => update({ palestine: "" })} />
+              <Pill
+                label="متاحة للفلسطينيين"
+                onRemove={() => update({ palestine: "" })}
+              />
             )}
             <Button variant="secondary" onClick={reset}>
               مسح الفلاتر

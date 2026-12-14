@@ -1,15 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Icon } from "@/components/ui/Icon";
 
-export function NotificationBell() {
+export function useUnreadCount(enabled: boolean) {
   const pathname = usePathname();
   const [unread, setUnread] = useState(0);
 
   useEffect(() => {
+    if (!enabled) return;
     let cancelled = false;
 
     const load = () =>
@@ -26,20 +25,7 @@ export function NotificationBell() {
       cancelled = true;
       window.removeEventListener("notifications:read", load);
     };
-  }, [pathname]);
+  }, [enabled, pathname]);
 
-  return (
-    <Link
-      href="/notifications"
-      aria-label={unread ? `الإشعارات، ${unread} غير مقروءة` : "الإشعارات"}
-      className="relative grid size-11 place-items-center rounded-xl border border-line bg-white text-muted hover:bg-mist"
-    >
-      <Icon name="bell" size={19} />
-      {unread > 0 && (
-        <span className="absolute -end-1 -top-1 grid min-w-5 place-items-center rounded-full bg-pine px-1 text-xs font-bold text-white">
-          {unread}
-        </span>
-      )}
-    </Link>
-  );
+  return enabled ? unread : 0;
 }
