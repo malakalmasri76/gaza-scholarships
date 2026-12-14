@@ -1,36 +1,147 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div dir="rtl">
 
-## Getting Started
+[English](README.en.md) · **العربية**
 
-First, run the development server:
+# مِنحة
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**منصة تجمع المنح الدراسية المتاحة لطلاب غزة في مكان واحد، مع الشروط والأوراق المطلوبة وخطوات التقديم والمواعيد النهائية.**
+
+مشروع تخرج في هندسة الحاسوب، الجامعة الإسلامية بغزة.
+
+🔗 **الموقع المباشر:** https://gaza-scholarships.vercel.app
+
+> **تنبيه:** المنح المعروضة حالياً بيانات تجريبية لغرض العرض، وليست معلومات حقيقية. والموقع مضبوط على `noindex` إلى أن تُدخَل منح موثّقة من مصادرها الرسمية.
+
+## الفكرة
+
+معلومات المنح الدراسية متفرقة بين مواقع وقنوات كثيرة، ومعرفة هل المنحة مفتوحة وما شروطها وما الأوراق المطلوبة تحتاج وقتاً وبحثاً. تجمع المنصة هذه التفاصيل بصيغة موحّدة وواضحة بالعربية، وتذكّر الطالب بالمواعيد المهمة، وتجيب عن أسئلته عبر مساعد ذكي.
+
+## الميزات
+
+**للطلاب**
+
+- بحث وتصفية حسب الدولة والمستوى الدراسي وحالة التقديم ونوع التمويل، وخيار «متاحة للفلسطينيين». الفلاتر محفوظة في الرابط، فيمكن مشاركة نتيجة بحث معيّنة.
+- صفحة تفاصيل لكل منحة: نبذة، شروط، أوراق مطلوبة، خطوات التقديم، رابط الموقع الرسمي، وتاريخ آخر تحقق من المعلومات.
+- حالة المنحة تُحسب تلقائياً من التواريخ: تفتح قريباً، مفتوحة، تنتهي قريباً، منتهية.
+- حفظ المنح: للزائر داخل الجلسة، وللطالب المسجّل في حسابه ليصل لها من أي جهاز (مع دمج ما حفظه قبل تسجيل الدخول).
+- حسابات الطلاب بالبريد وكلمة المرور.
+- إشعارات داخل الموقع بتذكيرات فتح وإغلاق التقديم للمنح المحفوظة: يوم الفتح، وقبل الإغلاق بأسبوع، وبيوم، ويوم الإغلاق.
+- مساعد ذكي يجيب عن الأسئلة ويساعد في التحضير للتقديم (قوائم الأوراق، مسودات رسالة الدافع...) اعتماداً على بيانات المنح الموجودة في المنصة فقط.
+- واجهة عربية بالكامل (RTL) متجاوبة مع الموبايل، مبنية على تصميم أعددته في Figma Make.
+
+**لوحة الأدمن**
+
+- تسجيل دخول لحساب أدمن واحد.
+- إضافة المنح وتعديلها وحذفها، مع التحقق من الحقول ورسائل أخطاء واضحة.
+- حفظ كمسودة أو نشر، وإخفاء المنشور دون حذفه.
+- أي تعديل يظهر على الموقع فوراً (إبطال الـ cache حسب الوسم).
+
+## التقنيات
+
+| المجال | الأدوات |
+|---|---|
+| الإطار | Next.js 16 (App Router, Cache Components, Turbopack) و React 19 |
+| اللغة | TypeScript |
+| التصميم | Tailwind CSS v4، خط IBM Plex Sans Arabic، أيقونات SVG مخصّصة |
+| قاعدة البيانات | PostgreSQL على Neon، مع Prisma 7 |
+| حسابات الطلاب | Better Auth (بريد وكلمة مرور) |
+| جلسة الأدمن | JWT موقَّع في كوكي `httpOnly` (مكتبة `jose`) |
+| المساعد الذكي | Claude (Anthropic API)، النموذج الافتراضي Haiku 5.5 |
+| النشر والجدولة | Vercel، مع Cron يومي للإشعارات |
+
+## قرارات تقنية
+
+- **التخزين المؤقت:** استعلامات المنح تستخدم `"use cache"` مع وسم `scholarships`، وكل عملية في لوحة الأدمن تستدعي `updateTag`. فتبقى الصفحات سريعة والتغيير يظهر مباشرة.
+- **الحالة محسوبة وليست مخزّنة:** حالة المنحة تُشتق من تاريخ الفتح والإغلاق وتاريخ اليوم، فلا تحتاج تحديثاً يدوياً.
+- **المساعد الذكي مبني على بياناتنا:** تُمرَّر المنح المنشورة كلها في الـ system prompt مع تفعيل prompt caching لتقليل التكلفة، والتعليمات تمنع اختراع مواعيد أو شروط، وتحيل الطالب للموقع الرسمي عند غياب المعلومة.
+- **حماية نقطة المحادثة:** حد يومي لكل IP (مخزَّن كـ hash وليس العنوان الحقيقي) وحد يومي عام، مع التحقق من الأصل (Origin) وحدود لطول الرسائل.
+- **الأمان:** التحقق من جلسة الأدمن يتم داخل كل صفحة وكل Server Action، وليس فقط في `proxy.ts`. وكلمات مرور الطلاب مشفّرة عبر Better Auth، والأسرار كلها في متغيرات البيئة.
+- **الإشعارات بدون تكرار:** قيد فريد على (المستخدم، المنحة، النوع) يمنع إرسال نفس التذكير مرتين حتى لو شُغّلت المهمة مرتين.
+- **الوصولية:** عناصر تحكم بحجم لمس مناسب، وحالات تركيز واضحة، واحترام `prefers-reduced-motion`، ونوافذ حوار أصلية (`<dialog>`).
+
+## هيكل المشروع
+
+```text
+src/
+├─ app/
+│  ├─ page.tsx                 الرئيسية
+│  ├─ scholarships/            قائمة المنح وصفحة التفاصيل
+│  ├─ saved/  notifications/   المحفوظات والإشعارات
+│  ├─ login/  register/        حسابات الطلاب
+│  ├─ admin/                   لوحة الأدمن (تسجيل الدخول + (panel))
+│  └─ api/                     chat, saved, notifications, cron/notify, auth
+├─ components/                 admin, auth, chat, home, layout, notifications, scholarships, ui
+├─ lib/                        الاستعلامات والمنطق (الحالة، الفلاتر، الحدود، الجلسات)
+├─ types/
+└─ proxy.ts                    فحص أولي لمسارات /admin
+prisma/                        schema.prisma
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## التشغيل محلياً
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**المتطلبات:** Node.js 20.19 أو أحدث، وقاعدة PostgreSQL (يُنصح بمشروع مجاني على [Neon](https://neon.com)).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+git clone https://github.com/malakalmasri76/gaza-scholarships.git
+cd gaza-scholarships
+npm install
+```
 
-## Learn More
+انسخي `.env.example` إلى `.env` واملئي القيم (الجدول أدناه). في PowerShell: `Copy-Item .env.example .env`
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx prisma migrate dev
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+افتحي http://localhost:3000. ولإضافة منح ادخلي على `/admin` بالبريد وكلمة المرور اللذين وضعتهما في `.env`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### متغيرات البيئة
 
-## Deploy on Vercel
+| المتغير | الوصف |
+|---|---|
+| `DATABASE_URL` | رابط الاتصال بقاعدة البيانات للتطبيق (يُفضّل رابط الـ pooler في Neon) |
+| `DATABASE_URL_UNPOOLED` | رابط الاتصال المباشر، تستخدمه أوامر Prisma (`migrate`). إذا لم يكن عندك pooler فضعي نفس الرابط في الاثنين |
+| `ADMIN_EMAIL` و `ADMIN_PASSWORD` | بيانات دخول الأدمن (استخدمي كلمة مرور طويلة وفريدة) |
+| `SESSION_SECRET` | سر توقيع جلسة الأدمن (32 حرفاً على الأقل) |
+| `BETTER_AUTH_SECRET` | سر Better Auth لحسابات الطلاب |
+| `BETTER_AUTH_URL` | عنوان الموقع، مثل `http://localhost:3000` محلياً |
+| `ANTHROPIC_API_KEY` | مفتاح Anthropic API للمساعد الذكي (بدونه يُعطَّل المساعد) |
+| `CHAT_MODEL` | اختياري. اسم النموذج، والافتراضي `claude-haiku-5-5` |
+| `CRON_SECRET` | سر حماية مهمة الإشعارات اليومية |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+لتوليد سر عشوائي:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+## النشر
+
+النشر على Vercel بربط المستودع، وإضافة متغيرات البيئة أعلاه (مع `BETTER_AUTH_URL` برابط الموقع الفعلي). يتولّد Prisma Client تلقائياً عبر `postinstall`. وملف `vercel.json` يعرّف مهمة `/api/cron/notify` اليومية، وعلى الخطة المجانية تُنفَّذ مرة في اليوم خلال الساعة المحددة.
+
+## الحالة والخطط القادمة
+
+- [x] تصفح المنح والبحث والفلاتر وصفحة التفاصيل
+- [x] حسابات الطلاب والمحفوظات المرتبطة بالحساب
+- [x] لوحة الأدمن (إضافة، تعديل، نشر، حذف)
+- [x] المساعد الذكي
+- [x] إشعارات داخل الموقع بمواعيد الفتح والإغلاق
+- [ ] إرسال الإشعارات عبر Telegram
+- [ ] تحقق البريد واستعادة كلمة المرور
+- [ ] إدخال منح حقيقية موثّقة وإزالة `noindex`
+- [ ] SEO: خريطة الموقع وصور المشاركة (Open Graph)
+- [ ] اختبارات آلية
+
+## تنويه
+
+- المساعد الذكي قد يخطئ. تأكد دائماً من الشروط والمواعيد من الموقع الرسمي للجهة المانحة قبل التقديم.
+- لا تُخزَّن محادثات المساعد. يُخزَّن فقط عدّاد استخدام يومي بلا عنوان IP حقيقي.
+
+## المطوّرة
+
+**ملاك المصري**، مطوّرة واجهات أمامية (React / TypeScript)، وطالبة هندسة حاسوب في الجامعة الإسلامية بغزة.
+
+GitHub: [@malakalmasri76](https://github.com/malakalmasri76)
+
+</div>
