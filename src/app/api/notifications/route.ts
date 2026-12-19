@@ -22,6 +22,9 @@ export async function GET(req: Request) {
   ]);
 
   return Response.json({ unread, items }, { headers: { "cache-control": "no-store" } });
+}
+
+// تعليم كل الإشعارات كمقروءة
 export async function POST(req: Request) {
   const user = await getStudentUser(req);
   if (!user) return Response.json({ error: "unauthorized" }, { status: 401 });
