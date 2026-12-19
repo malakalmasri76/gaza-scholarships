@@ -17,7 +17,6 @@ export interface Filters {
 
 const STATUSES: DeadlineStatus[] = ["open", "soon", "expired", "upcoming"];
 
-// تقرأ الفلاتر من الرابط وتتجاهل أي قيمة غير صالحة
 export function parseFilters(params: { get(name: string): string | null }): Filters {
   const level = params.get("level") ?? "";
   const funding = params.get("funding") ?? "";

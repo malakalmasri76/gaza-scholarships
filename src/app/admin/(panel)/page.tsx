@@ -16,8 +16,13 @@ export default async function AdminHome() {
 
   return (
     <>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-heading font-bold">المنح ({items.length})</h1>
+      <div className="flex flex-wrap gap-2 mb-6">
+        <Link
+          href="/admin/scholarships/import"
+          className={buttonClass("secondary")}
+        >
+          استيراد من رابط
+        </Link>
         <Link href="/admin/scholarships/new" className={buttonClass("primary")}>
           + منحة جديدة
         </Link>

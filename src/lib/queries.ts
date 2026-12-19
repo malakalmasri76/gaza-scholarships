@@ -48,7 +48,6 @@ export async function getScholarshipBySlug(slug: string): Promise<Scholarship | 
   return row ? toScholarship(row) : null;
 }
 
-// للاستخدام في generateStaticParams فقط
 export async function getPublishedSlugs() {
   const rows = await prisma.scholarship.findMany({
     where: { published: true },

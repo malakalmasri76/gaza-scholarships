@@ -10,7 +10,6 @@ export async function POST(req: Request) {
 
   const ids = [...new Set(body.ids.filter((x): x is string => typeof x === "string"))].slice(0, 100);
 
-  // نقبل بس المنح الموجودة والمنشورة
   const valid = await prisma.scholarship.findMany({
     where: { id: { in: ids }, published: true },
     select: { id: true },

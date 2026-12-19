@@ -13,7 +13,7 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   const password = String(formData.get("password") ?? "");
 
   if (!checkCredentials(email, password)) {
-    await new Promise((resolve) => setTimeout(resolve, 800)); // إبطاء محاولات التخمين
+    await new Promise((resolve) => setTimeout(resolve, 800));
     return { error: "البريد الإلكتروني أو كلمة المرور غير صحيحة." };
   }
 
@@ -26,7 +26,6 @@ export async function logout() {
   redirect("/admin/login");
 }
 
-// id = null للإضافة، ومعرّف المنحة للتعديل
 export async function saveScholarship(
   id: string | null,
   _prev: FormState,

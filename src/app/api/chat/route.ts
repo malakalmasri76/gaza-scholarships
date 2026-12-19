@@ -58,7 +58,6 @@ export async function POST(req: Request) {
   const stream = client.messages.stream({
     model: MODEL,
     max_tokens: 700,
-    // محادثة سريعة: بدون تفكير طويل. وHaiku 5.5 ما بيقبل temperature أو top_p
     thinking: { type: "disabled" },
     output_config: { effort: "low" },
     system: buildSystem(scholarships, today),

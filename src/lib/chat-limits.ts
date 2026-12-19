@@ -2,15 +2,14 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { prisma } from "@/lib/prisma";
 
-// حد الـ IP عالي لأن كثير ناس بيشاركوا نفس الـ IP عند شركات الاتصالات
 const LIMIT_PER_IP = 60;
-const LIMIT_GLOBAL = 600; // سقف يومي لكل الموقع (بيحميك من الفاتورة)
+const LIMIT_GLOBAL = 600;
 
 function hashIp(ip: string) {
   return createHash("sha256")
     .update(`${ip}:${process.env.SESSION_SECRET ?? ""}`)
     .digest("hex")
-    .slice(0, 32); // ما بنخزّن الـ IP الحقيقي
+    .slice(0, 32);
 }
 
 async function bump(key: string, day: Date) {

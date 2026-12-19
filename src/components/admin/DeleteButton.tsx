@@ -38,7 +38,6 @@ export function DeleteButton({ action, title }: { action: () => Promise<void>; t
         aria-labelledby={titleId}
         aria-describedby={descId}
         onClick={(e) => {
-          // الضغط على الخلفية المعتمة يسكّر النافذة
           if (e.target === e.currentTarget) e.currentTarget.close();
         }}
         className="m-auto w-[min(92vw,26rem)] rounded-2xl border border-line bg-white p-0 text-ink shadow-2xl backdrop:bg-forest/60"

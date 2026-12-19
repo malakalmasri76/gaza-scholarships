@@ -30,7 +30,6 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
 
-  // إذا كان مسجّل دخول أصلاً ما في داعي للصفحة
   useEffect(() => {
     if (session) router.replace("/");
   }, [session, router]);

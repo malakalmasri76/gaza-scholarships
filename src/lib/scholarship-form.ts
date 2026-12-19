@@ -103,7 +103,6 @@ export function toFormValues(r: {
   };
 }
 
-// "2027-01-15" → Date بتوقيت UTC، أو null إذا التاريخ غير صالح (مثل 2027-02-31)
 function parseDate(value: string): Date | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const d = new Date(`${value}T00:00:00.000Z`);

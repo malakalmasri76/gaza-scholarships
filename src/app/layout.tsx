@@ -17,7 +17,7 @@ const plex = IBM_Plex_Sans_Arabic({
 export const metadata: Metadata = {
   title: { default: "مِنحة | المنح الدراسية لطلاب غزة", template: "%s | مِنحة" },
   description: "اكتشف المنح الدراسية المتاحة لطلاب غزة، مع الشروط والأوراق المطلوبة وخطوات التقديم.",
-  robots: { index: false, follow: false }, // احذفيه لما نحط بيانات حقيقية
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

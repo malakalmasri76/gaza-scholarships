@@ -30,7 +30,7 @@ const json = { "content-type": "application/json" };
 
 interface SavedValue {
   ids: string[];
-  ready: boolean; // انتهى التحميل الأول
+  ready: boolean;
   signedIn: boolean;
   toggle: (id: string) => void;
 }

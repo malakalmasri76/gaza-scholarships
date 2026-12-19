@@ -47,7 +47,6 @@ export function ScholarshipExplorer({
   const params = useSearchParams();
   const filters = parseFilters(params);
 
-  // نص البحث محلي لحد ما تضغطي "بحث"، ويتزامن مع الرابط إذا تغيّر من برّا
   const [text, setText] = useState(filters.q);
   const [prevQ, setPrevQ] = useState(filters.q);
   if (prevQ !== filters.q) {
@@ -74,7 +73,6 @@ export function ScholarshipExplorer({
     .sort((a, b) => a.localeCompare(b, "ar"))
     .map((c) => ({ value: c, label: c }));
 
-  // المنتهية بالآخر
   const results = filterScholarships(scholarships, filters, today).sort(
     (a, b) =>
       Number(getStatus(a.deadline, today) === "expired") -

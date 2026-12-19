@@ -112,9 +112,12 @@ export function ScholarshipForm({
           <Field label="نوع التمويل" error={e.fundingType}>
             <select name="fundingType" defaultValue={v.fundingType} className={inputClass}>
               {Object.entries(FUNDING_LABELS).map(([key, label]) => (
-                <option key={key} value={key}>
-                  {label}
+                <><option value="" disabled>
+                  اختر نوع التمويل
                 </option>
+                <option key={key} value={key}>
+                    {label}
+                  </option></>
               ))}
             </select>
           </Field>

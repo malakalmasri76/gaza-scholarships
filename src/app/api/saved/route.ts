@@ -17,7 +17,6 @@ export async function GET(req: Request) {
   );
 }
 
-// حفظ أو إزالة منحة واحدة: { id, saved }
 export async function POST(req: Request) {
   const user = await getStudentUser(req);
   if (!user) return unauthorized();

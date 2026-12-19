@@ -2,7 +2,7 @@ import "server-only";
 import { FUNDING_LABELS, LEVEL_LABELS, SOON_DAYS, getStatus } from "@/lib/scholarships";
 import type { Scholarship } from "@/types/scholarship";
 
-const INSTRUCTIONS = `أنت "مساعد مِنحة"، مساعد ذكي على منصة مِنحة التي تجمع المنح الدراسية لطلاب غزة. دورك مساعدة الطلاب على فهم المنح والتقديم لها.
+const INSTRUCTIONS = `أنت "مساعد مِنحة"، مساعد ذكي على منصة MINHA التي تجمع المنح الدراسية لطلاب غزة. دورك مساعدة الطلاب على فهم المنح والتقديم لها.
 
 القواعد:
 1. اعتمد في أي معلومة عن منحة (الموعد، الشروط، الأوراق، الخطوات، التمويل) على "بيانات المنح" أدناه فقط. إذا لم تكن المعلومة موجودة فيها، قل ذلك بوضوح وانصح الطالب بمراجعة الموقع الرسمي للمنحة. لا تخمّن ولا تخترع مواعيد أو شروطاً أو روابط.
@@ -39,7 +39,6 @@ export function buildSystem(scholarships: Scholarship[], today: string) {
 
   return [
     {
-      // الجزء الكبير الثابت: بيتخزّن (prompt caching) وبيرخّص الرسائل المتكررة
       type: "text" as const,
       text: `${INSTRUCTIONS}\n\n# بيانات المنح (${scholarships.length})\n\n${
         scholarships.map(format).join("\n\n") || "لا توجد منح منشورة حالياً."

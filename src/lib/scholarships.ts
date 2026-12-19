@@ -21,7 +21,6 @@ export const STATUS_LABEL: Record<DeadlineStatus, string> = {
   expired: "منتهية",
 };
 
-// عدد الأيام قبل الموعد النهائي اللي تظهر فيها "تنتهي قريباً"
 export const SOON_DAYS = 14;
 
 export function getStatus(

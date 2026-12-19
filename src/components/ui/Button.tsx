@@ -9,7 +9,6 @@ export const buttonVariants = {
 
 export type ButtonVariant = keyof typeof buttonVariants;
 
-// للروابط اللي شكلها زر: <Link className={buttonClass("primary")}>
 export const buttonClass = (variant: ButtonVariant = "primary") =>
   `${buttonBase} ${buttonVariants[variant]}`;
 

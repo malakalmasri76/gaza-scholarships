@@ -23,7 +23,6 @@ export function checkCredentials(email: string, password: string): boolean {
   const adminEmail = process.env.ADMIN_EMAIL;
   const adminPassword = process.env.ADMIN_PASSWORD;
   if (!adminEmail || !adminPassword) return false;
-  // نقيّم الاثنين دائماً عشان ما يظهر فرق بالتوقيت
   const okEmail = safeEqual(email.trim().toLowerCase(), adminEmail.trim().toLowerCase());
   const okPassword = safeEqual(password, adminPassword);
   return okEmail && okPassword;

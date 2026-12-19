@@ -19,7 +19,6 @@ export function UserMenu({ name, email }: { name: string; email: string }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
-  // نحفظ الصفحة اللي انفتحت فيها القائمة، فبتسكّر لحالها لما تتغيّر الصفحة
   const [openedOn, setOpenedOn] = useState<string | null>(null);
   const open = openedOn === pathname;
 
@@ -54,7 +53,6 @@ export function UserMenu({ name, email }: { name: string; email: string }) {
     <div
       ref={rootRef}
       className="relative"
-      // إغلاق القائمة لما التركيز (Tab) يطلع منها
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setOpenedOn(null);
       }}
@@ -97,7 +95,6 @@ export function UserMenu({ name, email }: { name: string; email: string }) {
           </div>
 
           <div className="p-1">
-            {/* على الموبايل بس: على الشاشات الأكبر زر المحفوظات ظاهر بالهيدر */}
             <Link href="/saved" className={`${itemClass} sm:hidden`}>
               <Icon name="bookmark" size={18} />
               المحفوظات
